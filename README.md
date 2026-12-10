@@ -1,15 +1,15 @@
-# MiniToken (`MINI`) — Projet Token ERC-20 (Foundry)
+# MiniToken (`MINI`) — ERC-20 Token Project (Foundry)
 
-Un projet minimal et prêt à l'emploi pour créer, tester et déployer un token fongible **ERC-20** en **Solidity** (`^0.8.24`) avec les contrats **OpenZeppelin** et **Foundry**.
+A minimal, ready-to-use project to create, test, and deploy an **ERC-20** fungible token in **Solidity** (`^0.8.24`) using **OpenZeppelin** contracts and **Foundry**.
 
-## Fonctionnalités
+## Features
 
-- **Standard ERC-20** (`ERC20`) : transferts, approbations (`approve`, `transferFrom`), soldes (`balanceOf`) et 18 décimales par défaut.
-- **Supply initial** : émission d'un supply initial (par défaut `1_000_000` tokens entiers, soit `1_000_000 * 10**18` unités) attribué au propriétaire initial lors du déploiement.
-- **Mint contrôlé** (`Ownable`) : fonction `mint(address to, uint256 amount)` réservée au propriétaire du contrat.
-- **Burn** (`ERC20Burnable`) : chaque détenteur peut brûler ses propres tokens (`burn`) ou des tokens approuvés (`burnFrom`).
+* **ERC-20 Standard** (`ERC20`): transfers, allowances (`approve`, `transferFrom`), balances (`balanceOf`), and 18 decimals by default.
+* **Initial Supply**: mints an initial supply (defaulting to `1_000_000` whole tokens, or `1_000_000 * 10**18` base units) assigned to the initial owner upon deployment.
+* **Controlled Minting** (`Ownable`): `mint(address to, uint256 amount)` function restricted strictly to the contract owner.
+* **Token Burning** (`ERC20Burnable`): allows any token holder to burn their own tokens (`burn`) or approved tokens (`burnFrom`).
 
-## Structure du projet
+## Project Structure
 
 ```text
 mini-token-erc20/
@@ -23,20 +23,20 @@ mini-token-erc20/
     └── MiniToken.t.sol
 ```
 
-## Prérequis
+## Prerequisites
 
-- [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge` et `anvil` installés)
-- Dépendance OpenZeppelin (`@openzeppelin/contracts`)
+* [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge` and `anvil` installed)
+* OpenZeppelin Contracts dependency (`@openzeppelin/contracts`)
 
 ## Installation
 
-Si vous extrayez cette archive dans un nouveau dossier, installez la bibliothèque OpenZeppelin :
+If you extract this archive into a new folder, install the OpenZeppelin Contracts library:
 
 ```bash
 forge install OpenZeppelin/openzeppelin-contracts --no-commit
 ```
 
-Vérifiez que `foundry.toml` contient bien le remapping :
+Make sure `foundry.toml` includes the proper remapping:
 
 ```toml
 [profile.default]
@@ -46,21 +46,21 @@ libs = ["lib"]
 remappings = ["@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"]
 ```
 
-## Exécuter les tests
+## Running Tests
 
 ```bash
 forge test -vv
 ```
 
-## Déploiement en local (Anvil)
+## Local Deployment (Anvil)
 
-1. Lancez un nœud local dans un terminal :
+1. Start a local Ethereum node in one terminal:
 
 ```bash
 anvil
 ```
 
-2. Déployez le contrat dans un second terminal (en utilisant l'une des clés privées de test affichées par Anvil) :
+2. Deploy the contract from a second terminal (using one of the default test private keys displayed by Anvil):
 
 ```bash
 PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80 \
@@ -69,8 +69,7 @@ forge script script/DeployMiniToken.s.sol:DeployMiniToken \
   --broadcast
 ```
 
-## Avertissement sécurité
+## Security Notice
 
-- Ne jamais exposer une vraie clé privée en clair dans une commande shell, un fichier `.env` non ignoré ou un dépôt Git.
-- Testez toujours vos smart contracts sur un réseau local ou un *testnet* (comme Sepolia) et réalisez un audit avant tout déploiement en production avec de vrais fonds.
-# Mini_token_ERC_20
+* Never expose a real private key in plain text inside a shell command, an untracked `.env` file, or a Git repository.
+* Always test your smart contracts thoroughly on a local network or testnet (such as Sepolia) and conduct an audit before deploying to mainnet with real funds.
